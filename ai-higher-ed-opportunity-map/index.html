@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI + 高等教育：供方视角的机会地图（2026-12）</title>
+<style>
+  :root{
+    --paper:#f7f4ee;
+    --card:#fffdf9;
+    --ink:#1d1c1a;
+    --ink-2:#4a4741;
+    --ink-3:#7a756c;
+    --line:#e3ddd1;
+    --accent:#b4432b;
+    --accent-soft:#f6e4dd;
+    --teal:#2e6a5e;
+    --teal-soft:#e1efea;
+    --amber:#8a6417;
+    --amber-soft:#f7ecd2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 28px 80px}
+  header.hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 18px}
+  h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-size:44px;line-height:1.25;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
+  .lede{font-size:18px;color:var(--ink-2);max-width:720px;margin:0}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;background:#efe9dd;color:var(--ink-2);border:1px solid var(--line)}
+  .chip.strong{background:var(--accent-soft);color:var(--accent);border-color:#e9c6bb}
+
+  nav.toc{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+  nav.toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+
+  section{padding:52px 0 8px}
+  h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:28px;line-height:1.3;margin:0 0 8px;font-weight:700}
+  h2 .num{color:var(--accent);font-size:16px;font-family:inherit;letter-spacing:.08em;display:block;margin-bottom:6px;font-weight:600}
+  .sub{color:var(--ink-3);font-size:15px;margin:0 0 26px}
+
+  .verdict{background:var(--ink);color:#f4efe6;border-radius:14px;padding:30px 32px;margin-top:34px}
+  .verdict h3{font-size:14px;letter-spacing:.12em;color:#e0a48d;margin:0 0 16px;font-weight:600}
+  .verdict ol{margin:0;padding-left:1.3em}
+  .verdict li{margin:0 0 12px;line-height:1.7}
+  .verdict li:last-child{margin-bottom:0}
+  .verdict b{color:#fff}
+
+  .cards{display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+  .card h3{margin:0 0 6px;font-size:19px;line-height:1.45}
+  .card .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;padding:2px 9px;border-radius:4px;margin-bottom:12px}
+  .tag.policy{background:var(--accent-soft);color:var(--accent)}
+  .tag.money{background:var(--teal-soft);color:var(--teal)}
+  .tag.teach{background:var(--amber-soft);color:var(--amber)}
+  .tag.global{background:#e6e4f0;color:#4a4376}
+  .card p{margin:8px 0}
+  .card .so-what{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin-top:14px;color:var(--ink);background:#fcf6f2;border-radius:0 6px 6px 0}
+  .card .so-what b{color:var(--accent)}
+  .cite{font-size:13.5px;color:var(--ink-3)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e2b8aa}
+  a:hover{border-color:var(--accent)}
+  sup a{font-size:11.5px;border:none;padding:0 1px;color:var(--accent);font-weight:600}
+
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .tile h4{margin:0 0 6px;font-size:17px}
+  .tile p{margin:0;color:var(--ink-2);font-size:15px}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px}
+  th,td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#f0ebe0;font-weight:600;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;min-width:170px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .pill.go{background:var(--accent-soft);color:var(--accent)}
+  .pill.wait{background:var(--amber-soft);color:var(--amber)}
+  .pill.no{background:#e9e6e0;color:var(--ink-3)}
+
+  .steps{counter-reset:step;display:grid;gap:18px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px 24px 74px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:24px;top:24px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .step h3{margin:0 0 4px;font-size:18px}
+  .step .time{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
+  .step p{margin:6px 0}
+  .step .done{margin-top:12px;font-size:14px;color:var(--teal);background:var(--teal-soft);padding:8px 12px;border-radius:8px}
+
+  ul.plain{margin:0;padding-left:1.2em}
+  ul.plain li{margin-bottom:10px}
+  ol.plain{margin:0;padding-left:1.3em}
+  ol.plain li{margin-bottom:10px}
+
+  .note{background:#fbf1e5;border:1px solid #eed9b8;border-radius:12px;padding:18px 22px;font-size:15px;color:#5b4615}
+  .note b{color:#7a5b16}
+
+  .follow{background:var(--teal-soft);border:1px solid #c6ddd5;border-radius:12px;padding:22px 26px}
+  .follow h3{margin:0 0 8px;font-size:18px;color:#1f4f46}
+  .follow p{margin:6px 0;color:#274c45}
+
+  footer{margin-top:60px;padding-top:30px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+  footer h2{font-size:20px;margin-bottom:14px}
+  footer ol{padding-left:1.4em;margin:0}
+  footer li{margin-bottom:7px;word-break:break-all}
+  footer a{color:var(--ink-2);border-color:var(--line)}
+  .updated{margin-top:26px;font-size:12.5px;letter-spacing:.06em}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px 60px}
+    h1{font-size:31px}
+    .lede{font-size:16px}
+    header.hero{padding:48px 0 32px}
+    .verdict{padding:24px 20px}
+    .step{padding:20px 18px 20px 62px}
+    .step::before{left:16px;top:20px;width:30px;height:30px;font-size:14px}
+  }
+  @media print{
+    body{background:#fff}
+    .verdict{background:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.tile,.step,.table-wrap{break-inside:avoid}
+    nav.toc{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Field Shifts &amp; New Opportunities Map · 2026 年 12 月</p>
+  <h1>AI + 高等教育：<br>站在供方这一侧，钱和机会在往哪走</h1>
+  <p class="lede">给 aihunter。你给高校做 AI 产品和方案，所以这份地图不写"AI 会怎样改变教育"，只回答三个更硬的问题：高校现在为什么掏钱、钱花在哪、哪些位置正在空出来。</p>
+  <div class="meta">
+    <span class="chip strong">读者：高校 AI 产品 / 解决方案供方</span>
+    <span class="chip">范围：中国高校为主，海外作参照</span>
+    <span class="chip">证据截至 2026-12-17</span>
+    <span class="chip">含 30 条来源链接</span>
+  </div>
+  <nav class="toc">
+    <a href="#verdict">先看结论</a>
+    <a href="#shifts">正在发生的变化</a>
+    <a href="#talent">什么变值钱</a>
+    <a href="#map">机会地图</a>
+    <a href="#week">本周三件小事</a>
+    <a href="#unknown">还不确定的</a>
+    <a href="#sources">来源</a>
+  </nav>
+</header>
+
+<div class="verdict" id="verdict">
+  <h3>五句话的结论</h3>
+  <ol>
+    <li><b>政策从"方向"变成了"施工图"。</b>2026 年 4 月五部门《"人工智能+教育"行动计划》把 AI 公共基础课、学科大模型、智能体、试点写成了具体任务；到 12 月，省级试点名单和校级落地已经在铺开。买单的理由更清楚，但"符合政策"本身不再稀缺。</li>
+    <li><b>采购从"买模型、买平台"变成"买一个能交差的场景闭环"。</b>AI 学伴、学科大模型、智能体集群、校本知识库、智慧课程，这些是 2026 年下半年高校招标公告里反复出现的名字。</li>
+    <li><b>预算主战场在 100–400 万。</b>普通本科是"软件+内容占七成"的整包；985/211 是"硬件和底座占六成以上"的算力与科研基础设施。同一个产品，对着两类买家要讲两套话。</li>
+    <li><b>两个正在空出来的位置最值得盯：</b>一是 AI 通识课"开得出还讲得好"的整包（分层实验 + 学科案例 + 师资工作坊），二是 AI 时代的过程性评价与学术诚信留痕。前者已经有预算科目，后者还没有，但痛点最真。</li>
+    <li><b>最大的风险不是没需求，是价格战和"演示很炫、效果说不清"。</b>90 万级的学科大模型项目已经出现，而买方开始要证据：对照实验、使用数据、评价改革方案。</li>
+  </ol>
+</div>
+
+<section id="shifts">
+  <h2><span class="num">01</span>真正在发生的五个变化</h2>
+  <p class="sub">每条只写有出处的硬事实，以及它对你意味着什么。</p>
+  <div class="cards">
+
+    <div class="card">
+      <span class="tag policy">政策</span>
+      <h3>第一个变化：政策进了"施工图"阶段，试点在往学校和学院里落</h3>
+      <p>2026 年 4 月 2 日，教育部、国家发展改革委、工业和信息化部、科技部、国家数据局联合印发《"人工智能+教育"行动计划》（教科信〔2026〕1 号），一共 16 条，四块任务：人才培养、深度融合、基础环境、发展生态。<sup><a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7065138.htm">[1]</a></sup> 和高校直接相关的硬要求有：推动人工智能成为高校公共基础课、按学科专业分类编写教材、开设交叉融合课程、优化调整学科专业设置。</p>
+      <p>配套的动作也在出：教育部在 4 月 10 日的发布会上说，已在 30 多个省、地市和高校布局人工智能赋能教育试点<sup><a href="http://www.moe.gov.cn/fbh/live/2026/77927/">[2]</a></sup>；江苏省 10 月公布 92 所高校进入试点名单，南京大学、东南大学、南京航空航天大学等都在里面<sup><a href="https://www.sgmart.edu.cn/info/1038/27372.htm">[3]</a></sup>；12 月 11 日教育部简报专门刊发清华"以人工智能技术系统性赋能学科专业建设"，提到清华 2025 年起设了"AI 赋能学科专业建设"专项<sup><a href="https://hudong.moe.gov.cn/jyb_sjzl/s3165/202612/t20261211_1462064.html">[4]</a></sup>。专业目录这头，2026 年新增 38 种本科专业、首次增设交叉学科门类，"十四五"期间全国高校撤销或停招 1.22 万个专业点<sup><a href="https://www.163.com/dy/article/KRM5J12V051496VC.html">[5]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>你现在能见到的每一位教务处长、院长，手上大概率都有一个"试点任务"或"专项"要找东西填。别卖功能，卖"帮你把这个试点任务交掉"。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag money">采购</span>
+      <h3>第二个变化：需求从"单点工具"升级成"校级底座 + 智能体集群"</h3>
+      <p>上市公司新开普在 2026 年 1 月的机构交流里说得很直白：高校 AI 采购已从单一模块（如 AI 门户）升级为校级 AI 中台、数据治理、智能体集群相结合的系统性采购，项目规模在变大<sup><a href="https://finance.sina.com.cn/jjxw/2026-01-14/doc-inhhfvyv8474433.shtml">[6]</a></sup>。招标公告也对得上：山西医科大学 12 月的"医学教育大模型与智慧课程建设"里，专业大模型建设项目中标价 96 万元，另有一个以特种医学为核心的"学科大模型"项目在磋商<sup><a href="http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261215_27881146.htm">[7]</a><a href="http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261206_27825060.htm">[8]</a></sup>；太原理工大学在招"控制科学与工程学科及自动化专业垂直教科研大模型应用系统"，要智慧教学、智慧科研、数字教材、个性化学习中心，还要改造一门 AI 增强型课程、做"人工智能+自动化"专业改革<sup><a href="https://www.xinecai.com/markerswebnotice/910842139939370633.html">[9]</a></sup>；郑州铁路职业技术大学 11 月的"人工智能+教育"领航计划里直接写了职业教育垂域大模型、知识库与模型服务平台、模型 API 和环境部署运维<sup><a href="https://365trade.com.cn/zhwzb/8WnEVlEPaUu.jhtml">[10]</a></sup>。</p>
+      <p>落地侧，清华到 2026 年 5 月已有 450 余门课程引入 AI，AI 学伴、AI 讲伴、备课助手等十大场景贯穿课前课中课后<sup><a href="https://www.tsinghua.edu.cn/info/1182/126428.htm">[11]</a></sup>；大连理工联合腾讯做的"连小理"全场景 AI 学伴智能体平台 10 月面向 2026 级本科新生投用<sup><a href="https://www.stdaily.com/web/gdxw/2026-10/14/content_596046.html">[12]</a></sup>，11 月又发了"覆盖全校的智能教学 AI 学伴及校级 AI 知识库服务"采购意向<sup><a href="http://cgyx.ccgp.gov.cn/cgyx/pub/proJ/details?projId=8116dd5a-f4d2-4ebc-9039-455b7ef4f52e">[13]</a></sup>。还有一类是自上而下推的：教育部思政司推动的"全国高校思政教育智能体平台"首批 60 余个试点，11 月的推进会来了 112 所高校<sup><a href="https://jsgzb.tjufe.edu.cn/info/1031/1651.htm">[14]</a><a href="https://www.shzu.edu.cn/2026/1116/c2a238419/page.htm">[15]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>"校级总包"你拼不过大厂，但<b>学院层、学科层的交付</b>是它们做不细的。最现实的位置是：给总包做学科模块，或者直接帮一个学院把学科大模型和课程做成他们自己的东西。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag money">预算</span>
+      <h3>第三个变化：钱在哪、门槛是什么，已经被招标数据说得比较清楚了</h3>
+      <p>艾瑞《2026 年中国 GenAI+教育行业发展报告》基于 2025 年 116 个普通高校、111 个职业院校、218 个地方教育部门与中小学的去重招标样本做了拆解<sup><a href="https://www.100ec.cn/detail--6657361.html">[16]</a><a href="https://www.jiemian.com/article/14060378.html">[17]</a></sup>：普通高校信息化采购里明确涉及 GenAI 的项目约占 27%（职业院校 35%）；普通高校 GenAI 项目用途上，辅助教学占 38%、垂直学科实训 30%、行政管理 17%、基础设施与研发基座 15%。预算最集中的区间是 <b>100–400 万</b>；985/211 多在 300 万–1000 万以上，硬件与底层平台占六成以上；普通本科多在 100–300 万，<b>软件及内容服务占七成以上</b>；职业院校集中在 150–400 万，"双高"院校 400 万到千万级，做校级 AI 能力中心和 MaaS 平台。报告还给了覆盖率：高校 GenAI 类产品服务覆盖率 2025 年约 25%–35%，预计 2026–2028 年升至 40%–70%。</p>
+      <p>更值得记住的是它总结的三条共同门槛：<b>普遍采用 LLM + RAG + 知识图谱</b>的复合架构；<b>交互需求 Agent 化</b>（要能跨系统调教务、科研数据，从问答变成执行任务）；<b>私有化部署是硬性要求</b>，而且要适配国产化信创底座。中国政府采购报 4 月的文章也说，采购导向已经从买硬件转向"软硬结合、协同赋能"<sup><a href="http://www.ccgp.gov.cn/llsw/202604/t20260424_26452515.htm">[18]</a></sup>。背景数据：2025 年高校 GenAI 相关采购需求从下半年起明显上升，有梳理称 2025 年已有 147 所高校本地部署 DeepSeek<sup><a href="https://m.sohu.com/a/962802848_243614/">[19]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>这三条门槛就是你标书里必须"可见"的卖点，缺一条评委就能扣分。另外，普通本科的"软件+内容占七成"是你的甜区，别把精力全花在 985 的算力标上。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag teach">教学</span>
+      <h3>第四个变化：AI 通识课全面铺开，但"讲不好"成了公开的难题</h3>
+      <p>政策要求 AI 成为高校公共基础课，各省也在把它列成必修：浙江、上海、四川等地均已实施，河南 2025 年就发文要求全省本科高校开设人工智能通识课<sup><a href="https://www.hafu.edu.cn/info/1022/15498.htm">[20]</a></sup>。但《光明日报》5 月 19 日的报道标题就很直白："有人听不懂、有人'吃不饱'"。文章指出问题在于课程定位模糊、<b>复合型师资短缺</b>（缺素质模型、缺选拔培养标准、评价机制重科研轻教学）、学生基础差异大<sup><a href="https://epaper.gmw.cn/gmrb/html/content/202605/19/content_14238.html">[21]</a></sup>。教材市场已经热起来：高等教育出版社、人民邮电出版社等 2025 年底到 2026 年密集出书，配套慕课、实训平台、在线课程一起卖<sup><a href="https://dblab.xmu.edu.cn/post/ai-introduction/">[22]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>这个课堂里最稀缺的不是平台，是<b>"文科生听得懂、工科生吃不饱"之间的分层内容，和一年能教会老师把它上下去的东西</b>。分层实验、分学科案例库、校本师资工作坊，这是你能做出差异的三件套。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag policy">评价与诚信</span>
+      <h3>第五个变化：AI 用进了论文，评价方式在被迫改，而"检测"这条路被证明不够用</h3>
+      <p>2026 年毕业季，多所高校给毕业论文的 AIGC 比例划了红线：四川大学要求文科类不超过 20%、理工医科不超过 15%，广西师范大学、河北工程大学、南京航空航天大学等规定不高于 40%<sup><a href="https://paper.jyb.cn/zgjyb/html/2026-06/03/content_144741_19587758.htm">[23]</a></sup>。但学界自己也在否定"唯检测"：中国教育网络 10 月的报道里，北邮教授鄂海红说目前没有权威第三方用各方认可的评测体系统一检验这些工具的准确率和误报率；学会发布的指南把重心放在压实主体责任、使用声明、<b>过程留痕</b>和答辩质询上<sup><a href="http://cernet.edu.cn/xxh/focus/rd_xin_wen/202610/t20261029_2788123.shtml">[24]</a></sup>。海外同向：纽约州立大学（SUNY）董事会 12 月 16 日通过的规则明确，涉及 AI 的学术不端判定必须依靠人工复核与相关证据，不能只靠 AI 检测工具<sup><a href="https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era">[25]</a></sup>。教学侧还有一个冷水：清华的 AI 助教研究发现，用 AI 辅导的学生课后即时测试表现更好，但长期记忆反而可能下降，存在元认知失衡的风险，《自然》做了深度报道<sup><a href="https://www.tsinghua.edu.cn/info/1176/122017.htm">[26]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>"过程性评价"正在从口号变成刚需，但还没有形成稳定的采购科目。先做一个能演示的小样板（使用声明 + 过程留痕 + 答辩质询记录），等立项口子出现时你已经站好了。</p>
+    </div>
+
+    <div class="card">
+      <span class="tag global">海外参照</span>
+      <h3>同一条河：全球高校和 AI 公司的合作，已经从"买工具"走到"共建课程和认证"</h3>
+      <p>HolonIQ 2026 年第三季度的报告说，全球高等教育合作里 AI 相关项目的占比从五年前的 2.1% 升到 12%；三季度全球教育 AI 举措里技能培训占 40%、学位与课程体系建设占 23%；参与高校合作的原生 AI 企业数量已经超过传统的在线课程伙伴。欧洲工商管理学院和悉尼大学已向全体师生提供 ChatGPT Edu，西部州长大学 7 月与 Anthropic 签了战略合作去共建技能认证<sup><a href="https://36kr.com/p/4042761496417158">[27]</a></sup>。加州州立大学系统的合同更值得当案例看：2025 年 2 月起 18 个月、1700 万美元覆盖约 46 万名学生，2026 年 5 月续约 3 年、每年 1300 万美元，同时伴随学生和教师的抗议<sup><a href="https://edsource.org/2026/cal-state-renews-controversial-system-wide-contract-with-openai/758919">[28]</a></sup>。Educause 2026 年的调研则说，94% 的高教从业者过去半年在工作中用过 AI，56% 用过学校没提供的工具<sup><a href="https://www.educause.edu/research/2026/the-impact-of-ai-on-work-in-higher-education">[29]</a></sup>。证据层面也有正面结果：哈佛 2025 年发在《Scientific Reports》的随机对照试验（194 名学生）里，设计过的 AI 导师让学生学得更多、用时更少<sup><a href="https://www.nature.com/articles/s41598-025-97652-6">[30]</a></sup>。</p>
+      <p class="so-what"><b>对你的含义：</b>两条可以借的：一是"课程共建 + 能力认证"是比卖软件更长的合约；二是全校统采这件事天然伴随争议，<b>能帮学校把"数据安全、使用规范、评价改革"一起打包讲清楚的人</b>，在谈判桌上更站得住。</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="talent">
+  <h2><span class="num">02</span>哪些人的判断力，在这个阶段更值钱</h2>
+  <p class="sub">模型在贬值，但下面这些没有。</p>
+  <div class="grid2">
+    <div class="tile">
+      <h4>把学科资产变成"可检索、可引证"东西的人</h4>
+      <p>艾瑞报告直接说内容价值正在转向私有教育数据。模型人人能调，校本语料、知识图谱、题库、评价标准才是壁垒——也是招标时"RAG + 知识图谱"那一条真正在考的东西。</p>
+    </div>
+    <div class="tile">
+      <h4>会设计人机分工与评价的人</h4>
+      <p>清华的研究提醒：即时表现好不等于长期学会。能把"过程留痕、使用声明、答辩质询、学习过程数据"设计成一套可执行方案的人，会随着检测失灵变得稀缺。</p>
+    </div>
+    <div class="tile">
+      <h4>懂高校组织语言的方案人</h4>
+      <p>教务、院系、信息中心、审计、试点任务、教学成果奖、简报——这套话术决定了你的方案能不能被写进别人的立项报告。技术很好但讲不出"这是哪一条任务要求"的方案，通常死在评审前。</p>
+    </div>
+    <div class="tile">
+      <h4>能拿出证据的人</h4>
+      <p>哈佛的 RCT、清华的对照研究，说明"效果"正在变成可测量的事。能在一个班里做出前后测、拿出使用数据看板的人，下一个采购周期会很占便宜。</p>
+    </div>
+    <div class="tile">
+      <h4>合规与安全的人</h4>
+      <p>《行动计划》第 16 条要求分类分级的安全防护、教育大模型安全审核、评估备案和风险预警。私有化、信创适配、数据分级、生成内容审核，这些是入场券，不是加分项。</p>
+    </div>
+    <div class="tile">
+      <h4>能把老师教会的人</h4>
+      <p>光明日报点的"复合型师资短缺"是真缺口。会设计校本工作坊、能把一位文科老师带着上一节课的人，比多一个功能值钱。</p>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2><span class="num">03</span>机会地图：七个位置，三个先做、三个观望、一个别碰</h2>
+  <p class="sub">判断依据是上面的预算信号、招标条款和落地案例，最后那列是我的取舍，你可以不同意。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>机会</th>
+          <th>真实信号</th>
+          <th>谁掏钱 / 怎么立项</th>
+          <th>竞争与门槛</th>
+          <th>我的判断</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① AI 通识课"开得出、讲得好"整包<br><span style="font-weight:400;color:var(--ink-3)">分层实验 + 分学科案例库 + 师资工作坊 + 教材配套</span></td>
+          <td>AI 成公共基础课写进《行动计划》；多省列必修；光明日报点出"听不懂 / 吃不饱"和师资短缺</td>
+          <td>教务处、本科生院、通识教育中心；走"课程建设"或"教改"经费，几十万级，好起量</td>
+          <td>出版社 + 超星、智慧树、学堂在线已占教材和慕课；差异化只能在实验环境、分学科案例和老师培训上</td>
+          <td><span class="pill go">先做</span><br>别卖"又一个平台"，卖"一学期跑得起来的课"</td>
+        </tr>
+        <tr>
+          <td>② 学科大模型 / 专业垂类智能体<br><span style="font-weight:400;color:var(--ink-3)">医学、自动化、思政、师范等</span></td>
+          <td>太原理工垂直教科研大模型；山西医大学科大模型 96 万级中标；华北电力思政课教学大模型；思政智能体平台 60 余试点</td>
+          <td>学院 + 学科建设经费 + 试点任务；100–400 万区间最密集</td>
+          <td>讯飞、超星、金智、腾讯等在跑；门槛在语料、知识图谱、私有化和"能不能真进课堂"</td>
+          <td><span class="pill go">先做</span><br>从你最熟的那一个学科切，做深做透再复制</td>
+        </tr>
+        <tr>
+          <td>③ 校级 AI 学伴 + 校本知识库</td>
+          <td>大连理工"连小理"面向 2026 级新生投用，11 月又发校级 AI 学伴与 AI 知识库采购意向；清华 450 余门课</td>
+          <td>信息化中心 / 教务处，100–400 万，往往是总包</td>
+          <td>大厂总包拿走大头；你的机会在院系层和学科模块，或者做总包的交付方</td>
+          <td><span class="pill go">先做（切一层）</span><br>别去抢底座，去抢"学科那一层"</td>
+        </tr>
+        <tr>
+          <td>④ 智慧课程、数字教材与教改成果包装<br><span style="font-weight:400;color:var(--ink-3)">课题、成果奖、试点申报、简报</span></td>
+          <td>《行动计划》要求"短实新"课程与按学科分类教材；江苏 92 所试点；清华设"AI 赋能学科专业建设"专项被简报推介</td>
+          <td>教务处、规划处、学院；现金流业务，也是敲门砖</td>
+          <td>传统教研服务商和出版社；AI 能帮你把交付周期压短</td>
+          <td><span class="pill go">先做</span><br>用它换关系，别用它的利润养团队</td>
+        </tr>
+        <tr>
+          <td>⑤ AI 时代的过程性评价与学术诚信<br><span style="font-weight:400;color:var(--ink-3)">使用声明、过程留痕、答辩质询、学习过程数据</span></td>
+          <td>川大 20% / 15% 上限；学会指南重过程留痕；SUNY 要求人工复核；北邮教授说检测没有权威评测</td>
+          <td>研究生院、教务处、学工；<b>还没有稳定的采购科目</b></td>
+          <td>检测类厂商多但口碑差；把"留痕 + 声明 + 答辩记录"做成产品的人还少</td>
+          <td><span class="pill wait">观望 + 小样板</span><br>先做演示件，等立项口子</td>
+        </tr>
+        <tr>
+          <td>⑥ 教师 AI 素养培训与校本教研</td>
+          <td>《行动计划》要定教师智能素养标准、做分层培训和测评；师资短缺是通识课的头号障碍</td>
+          <td>教师发展中心、人事处；单次几万到几十万</td>
+          <td>培训公司多，但懂学科又懂 AI 的少</td>
+          <td><span class="pill wait">搭着卖</span><br>不要单独卖，和 ① ② 绑在一起</td>
+        </tr>
+        <tr>
+          <td>⑦ 微专业、微证书与就业"双千"课程包</td>
+          <td>《行动计划》提出把 AI 纳入就业能力提升"双千"计划、鼓励微专业和微证书；海外 AI 硕士 2022–2025 新增 194 个</td>
+          <td>继续教育学院、就业中心；还在试水</td>
+          <td>看学校愿不愿意给学分和证书背书</td>
+          <td><span class="pill wait">观望</span><br>先看两三个标杆学校的做法</td>
+        </tr>
+        <tr>
+          <td>⑧ 算力、一体机、私有化底座</td>
+          <td>985/211 项目里硬件及底层平台占六成以上；2025 年大批高校本地部署 DeepSeek</td>
+          <td>信息中心、校级财政，金额大</td>
+          <td>大厂红海，价格透明</td>
+          <td><span class="pill no">别碰</span><br>除非你做集成，不要做主角</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="week">
+  <h2><span class="num">04</span>本周就能试的三件小事</h2>
+  <p class="sub">都不需要新预算，最多一周内做完。每件都写清楚了"怎样算做成了"。</p>
+  <div class="steps">
+
+    <div class="step">
+      <h3>做一张"2026 高校 AI 标书条款地图"</h3>
+      <div class="time">2–3 小时 · 一个人一台电脑</div>
+      <p>到中国政府采购网和两三个省公共资源交易平台，搜 2026 年的"人工智能 高校""学科大模型""AI 学伴""智慧课程"中标公告，挑 15–20 份（最好含 2–3 份和你同省的）。把公告 PDF 或网页丢给 AI，让它逐份抽出：预算区间、技术条款（是否要求私有化、信创、RAG、知识图谱、Agent）、评分项、履约期、中标单位。</p>
+      <p>第二步最关键：让它回答"哪些技术要求出现在 5 份以上"，再让它对照你现有的方案模板，列出<b>你没写、但反复出现的 3 条</b>。</p>
+      <p class="done">怎样算做成：你能指着 3 条具体条款说"下个标必须补上"，并顺手改好标书模板。</p>
+    </div>
+
+    <div class="step">
+      <h3>挑一个你最熟的学科，做一节"AI 通识课分层实验"样例</h3>
+      <div class="time">半天 · 找一个愿意的老师聊 30 分钟</div>
+      <p>选一个你手里资源最多的学科（比如医学、自动化或师范），让 AI 以这个学科为背景生成三个层级的课堂任务：不懂代码的、会一点的、想做项目的，每层 30 分钟能完成，附评分要点和一条"AI 使用边界"的说明。写成一页 HTML 或 PDF。</p>
+      <p>拿这一页去找一位你熟的老师，30 分钟过一遍，只问一句话："你愿不愿意拿这个去下一次教研会试试？"把 ta 的原话记下来。</p>
+      <p class="done">怎样算做成：拿到一句可以引用给下一位客户听的老师原话。</p>
+    </div>
+
+    <div class="step">
+      <h3>写一页"立项理由纸"</h3>
+      <div class="time">1 小时 · 给一个具体的学院</div>
+      <p>针对一个你熟悉的学院，用 AI 起草一页 A4：他们现在的痛点 →《"人工智能+教育"行动计划》里对应的是哪一条哪一款（原文核对，不要转述）→ 同类型学校已经做了什么（用这份地图里的案例）→ 一条学习效果的证据（哈佛 RCT 的正面结果，或清华关于长期记忆的提醒）→ 你们 30 天内能交付的东西。</p>
+      <p>这一页不是宣传单，是给院长拿去跟教务处或规划处要钱用的。</p>
+      <p class="done">怎样算做成：院长能拿着这一页去开会，而不是你去讲 40 页 PPT。</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="unknown">
+  <h2><span class="num">05</span>现在还说不准的，说清楚</h2>
+  <div class="cards">
+    <div class="note">
+      <p style="margin-top:0"><b>数据本身有水分。</b>艾瑞报告的市场规模、覆盖率和预算区间是咨询机构基于 2025 年招标样本的测算，不是官方统计；样本在高校 116 个、职院 111 个这个量级，看趋势可以，别把单个百分比当成铁律。</p>
+      <p><b>有一条我没找到一手出处。</b>网上流传 11 月 27 日教育部官网发布了"人工智能赋能高等教育试点高校名单"（中国科学报 12 月 8 日转述），我只看到二手转载，没直接看到教育部原文，别拿它当依据写进标书，先自己上官网核一下。</p>
+      <p><b>预算能不能持续，取决于财政。</b>2026 年招标里履约期 30 天的项目不在少数，90 万级的学科大模型已经出现——价格战有苗头。别把"政策要求"当成"钱一定到位"。</p>
+      <p><b>评价类产品还没有采购科目。</b>过程留痕和学术诚信现在是学校自己在发文管，研究生院会不会单独列预算，明年上半年才看得清。</p>
+      <p><b>技术路线会变。</b>模型能力一变，"知识图谱 + RAG"可能从壁垒变成标配，也可能反过来让校本语料更值钱。你现在投在语料上的钱大概率不亏，投在固定架构上的钱不一定。</p>
+      <p style="margin-bottom:0"><b>海外政策会反复。</b>佛罗里达州要求公立学院原则上禁止在评分作业中使用 AI，SUNY 在收紧规则，CSU 续约遭到师生抗议——"全校统采"这条路在国外并不平坦，国内也一样。</p>
+    </div>
+  </div>
+</section>
+
+<section id="follow">
+  <h2><span class="num">06</span>接下来每周可以盯一件事</h2>
+  <div class="follow">
+    <h3>每周五 10:00，十分钟的"变动简报"</h3>
+    <p>如果设成定时任务，我每周五上午会做这几件事：挑一条这周发生的、和你方向有关的新动向（教育部/省厅新文件、高校 AI 招标或中标公告、某个学院的落地案例、一篇新的效果研究），用三句话讲清楚它是什么、改变了上面地图里的哪一条判断，再给你一个当天就能做的小动作。你没有时间刷，我替你筛。</p>
+    <p style="font-size:13.5px;opacity:.85">这是本机上的定时任务，需要 Cola 在这台电脑上运行的时候才会执行；如果你不想用，忽略即可。</p>
+  </div>
+</section>
+
+<footer id="sources">
+  <h2>来源</h2>
+  <ol>
+    <li>教育部等五部门《"人工智能+教育"行动计划》（教科信〔2026〕1 号，2026-04-02）· <a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7065138.htm">gov.cn</a></li>
+    <li>教育部新闻发布会：介绍《"人工智能+教育"行动计划》有关情况（2026-04-10）· <a href="http://www.moe.gov.cn/fbh/live/2026/77927/">moe.gov.cn</a></li>
+    <li>江苏省人工智能赋能教育行动试点参与区域和学校名单（全省 92 所高校）· <a href="https://www.sgmart.edu.cn/info/1038/27372.htm">sgmart.edu.cn</a></li>
+    <li>教育部简报〔2026〕第 54 期：清华大学以人工智能技术系统性赋能学科专业建设（2026-12-11）· <a href="https://hudong.moe.gov.cn/jyb_sjzl/s3165/202612/t20261211_1462064.html">moe.gov.cn</a></li>
+    <li>中国教育报：高校专业大调整（2026 本科专业目录新增 38 种，"十四五"撤销停招 1.22 万个专业点）· <a href="https://www.163.com/dy/article/KRM5J12V051496VC.html">163.com</a></li>
+    <li>新开普：高校 AI 采购从单一模块升级为校级 AI 中台、数据治理、智能体集群（2026-01-14）· <a href="https://finance.sina.com.cn/jjxw/2026-01-14/doc-inhhfvyv8474433.shtml">sina.com.cn</a></li>
+    <li>山西医科大学 2026 年度医学教育大模型与智慧课程建设-专业大模型建设项目结果公告（2026-12-15）· <a href="http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261215_27881146.htm">ccgp.gov.cn</a></li>
+    <li>山西医科大学-学科大模型建设项目竞争性磋商公告（2026-12-06）· <a href="http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261206_27825060.htm">ccgp.gov.cn</a></li>
+    <li>太原理工大学控制科学与工程学科及自动化专业垂直教科研大模型应用系统建设项目招标公告 · <a href="https://www.xinecai.com/markerswebnotice/910842139939370633.html">xinecai.com</a></li>
+    <li>郑州铁路职业技术大学"人工智能+教育"领航计划建设项目竞争性磋商公告（2026-11-22）· <a href="https://365trade.com.cn/zhwzb/8WnEVlEPaUu.jhtml">365trade.com.cn</a></li>
+    <li>中国教育报："人机对决"之后——清华大学探索 AI 与教育教学深度融合观察（2026-05-28）· <a href="https://www.tsinghua.edu.cn/info/1182/126428.htm">tsinghua.edu.cn</a></li>
+    <li>科技日报：大连理工大学打造全场景 AI 学伴智能体平台（2026-10-14）· <a href="https://www.stdaily.com/web/gdxw/2026-10/14/content_596046.html">stdaily.com</a></li>
+    <li>大连理工大学 2026 年 12 月政府采购意向：智能教学 AI 学伴与 AI 知识库应用服务（2026-11-25）· <a href="http://cgyx.ccgp.gov.cn/cgyx/pub/proJ/details?projId=8116dd5a-f4d2-4ebc-9039-455b7ef4f52e">ccgp.gov.cn</a></li>
+    <li>天津财经大学：入选首批"全国高校思政教育智能体平台"试点单位（首批 60 余个）· <a href="https://jsgzb.tjufe.edu.cn/info/1031/1651.htm">tjufe.edu.cn</a></li>
+    <li>石河子大学：全国高校思政教育智能体平台试点工作推进会（112 所高校参会，2026-11）· <a href="https://www.shzu.edu.cn/2026/1116/c2a238419/page.htm">shzu.edu.cn</a></li>
+    <li>艾瑞咨询《2026 年中国 GenAI+教育行业发展报告》全文转载（网经社）· <a href="https://www.100ec.cn/detail--6657361.html">100ec.cn</a></li>
+    <li>界面新闻：2026 年中国 GenAI+教育行业发展报告（采购预算区间）· <a href="https://www.jiemian.com/article/14060378.html">jiemian.com</a></li>
+    <li>中国政府采购报：以智能采购筑教育根基（2026-04-24）· <a href="http://www.ccgp.gov.cn/llsw/202604/t20260424_26452515.htm">ccgp.gov.cn</a></li>
+    <li>高等教育数字化的技术部署节奏与路向——以 147 所高校 DeepSeek 布局为例 · <a href="https://m.sohu.com/a/962802848_243614/">sohu.com</a></li>
+    <li>河南某高校：关于微调 2025 级本科专业人才培养方案的通知（河南省教育厅 教高〔2025〕114 号）· <a href="https://www.hafu.edu.cn/info/1022/15498.htm">hafu.edu.cn</a></li>
+    <li>光明日报：高校 AI 通识课怎样才能讲好（2026-05-19）· <a href="https://epaper.gmw.cn/gmrb/html/content/202605/19/content_14238.html">gmw.cn</a></li>
+    <li>厦门大学林子雨《人工智能通识》教材官网（配套教材与数字课程）· <a href="https://dblab.xmu.edu.cn/post/ai-introduction/">xmu.edu.cn</a></li>
+    <li>中国教育报：为 AI 使用立规矩，守护学术伦理底线（2026-06-03）· <a href="https://paper.jyb.cn/zgjyb/html/2026-06/03/content_144741_19587758.htm">jyb.cn</a></li>
+    <li>中国教育网络：用 AI 要"留痕"！高校论文管理出现新变化（2026-10-29）· <a href="http://cernet.edu.cn/xxh/focus/rd_xin_wen/202610/t20261029_2788123.shtml">cernet.edu.cn</a></li>
+    <li>Inside Higher Ed: SUNY Moves to Protect Learning in the AI Era（2026-12-16）· <a href="https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era">insidehighered.com</a></li>
+    <li>清华大学：《自然》杂志深度报道清华大学人工智能赋能教育探索实践（AI 助教即时测试更优、长期记忆可能下降）· <a href="https://www.tsinghua.edu.cn/info/1176/122017.htm">tsinghua.edu.cn</a></li>
+    <li>36 氪 / 多鲸：HolonIQ《2026 年第三季度教育 AI 观察报告》（AI 相关合作占比 2.1%→12%）· <a href="https://36kr.com/p/4042761496417158">36kr.com</a></li>
+    <li>EdSource: California State University renews controversial system-wide contract with OpenAI（2026）· <a href="https://edsource.org/2026/cal-state-renews-controversial-system-wide-contract-with-openai/758919">edsource.org</a></li>
+    <li>EDUCAUSE: The Impact of AI on Work in Higher Education（2026）· <a href="https://www.educause.edu/research/2026/the-impact-of-ai-on-work-in-higher-education">educause.edu</a></li>
+    <li>Kestin et al., AI tutoring outperforms in-class active learning: an RCT（Scientific Reports, 2025）· <a href="https://www.nature.com/articles/s41598-025-97652-6">nature.com</a></li>
+  </ol>
+  <p class="updated">整理于 2026-12-17 · 为 aihunter 定制 · 证据链接均可在文内点击</p>
+</footer>
+
+</div>
+</body>
+</html>
